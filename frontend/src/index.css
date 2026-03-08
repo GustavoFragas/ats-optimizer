@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dark-900: #06060f;
+  --color-dark-800: #0a0a1a;
+  --color-dark-700: #0f0f23;
+  --color-dark-600: #161630;
+  --color-dark-500: #1e1e3f;
+  --color-dark-400: #2a2a50;
+  --color-cyan-accent: #00d4ff;
+  --color-purple-accent: #8b5cf6;
+  --color-neon-green: #22d3ee;
+}
+
+/* Global base */
+html {
+  background-color: #06060f;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  background-color: #f8fafc;
+  color-scheme: light;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #06060f 0%, #0a0a1a 40%, #0f0f23 100%);
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+html[data-theme="light"] body {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 40%, #e2e8f0 100%);
+  color: #1e293b;
+}
+
+/* Animated grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(rgba(0, 150, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 150, 200, 0.04) 1px, transparent 1px);
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(15, 15, 35, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 1rem;
+}
+
+html[data-theme="light"] .glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 150, 200, 0.12);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.05);
+}
+
+html[data-theme="light"] .glass-card-hover:hover {
+  border-color: rgba(0, 150, 200, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 150, 200, 0.08);
+}
+
+/* Neon glow button */
+.btn-neon {
+  background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  cursor: pointer;
+}
+.btn-neon:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 60px rgba(139, 92, 246, 0.2);
+  transform: translateY(-1px);
+}
+.btn-neon:disabled {
+  background: rgba(30, 30, 63, 0.8);
+  color: rgba(148, 163, 184, 0.5);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Glow text */
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+}
+
+/* Pulsing dot animation */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Fade in */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Drop zone styles */
+.dropzone-idle {
+  border: 2px dashed rgba(0, 212, 255, 0.2);
+  background: rgba(10, 10, 26, 0.4);
+  transition: all 0.3s ease;
+}
+.dropzone-idle:hover {
+  border-color: rgba(0, 212, 255, 0.5);
+  background: rgba(0, 212, 255, 0.03);
+}
+.dropzone-done {
+  border: 2px solid rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.05);
+}
+
+/* Spinner */
+.spinner-tech {
+  border: 3px solid rgba(0, 212, 255, 0.15);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ═══ LIGHT THEME OVERRIDES ═══ */
+
+/* Light: glow text disabled */
+html[data-theme="light"] .text-glow {
+  text-shadow: none;
+}
+
+/* Light: scrollbar */
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 150, 200, 0.25);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 150, 200, 0.4);
+}
+
+/* Light: dropzones */
+html[data-theme="light"] .dropzone-idle {
+  border-color: rgba(0, 150, 200, 0.2);
+  background: rgba(241, 245, 249, 0.6);
+}
+html[data-theme="light"] .dropzone-idle:hover {
+  border-color: rgba(0, 150, 200, 0.4);
+  background: rgba(0, 150, 200, 0.04);
+}
+html[data-theme="light"] .dropzone-done {
+  border-color: rgba(0, 180, 220, 0.4);
+  background: rgba(0, 180, 220, 0.06);
+}
+
+/* Light: text color overrides for tailwind dark-specific classes */
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+html[data-theme="light"] .text-slate-200 {
+  color: #334155 !important;
+}
+html[data-theme="light"] .text-slate-300 {
+  color: #475569 !important;
+}
+html[data-theme="light"] .text-slate-400 {
+  color: #64748b !important;
+}
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+html[data-theme="light"] .text-slate-600 {
+  color: #94a3b8 !important;
+}
+html[data-theme="light"] .placeholder-slate-600::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Light: input backgrounds */
+html[data-theme="light"] .bg-dark-800\/80,
+html[data-theme="light"] .bg-dark-800\/60 {
+  background: rgba(241, 245, 249, 0.8) !important;
+}
+html[data-theme="light"] .border-dark-400\/50,
+html[data-theme="light"] .border-dark-400\/40,
+html[data-theme="light"] .border-dark-400\/30,
+html[data-theme="light"] .border-dark-400\/20 {
+  border-color: rgba(203, 213, 225, 0.5) !important;
+}
+
+/* Light: btn-neon stays vivid */
+html[data-theme="light"] .btn-neon {
+  box-shadow: 0 2px 10px rgba(0, 180, 220, 0.2);
+}
+html[data-theme="light"] .btn-neon:hover {
+  box-shadow: 0 4px 20px rgba(0, 180, 220, 0.3);
+}
+html[data-theme="light"] .btn-neon:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+}
